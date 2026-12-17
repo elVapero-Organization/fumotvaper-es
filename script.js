@@ -181,7 +181,6 @@ if (carouselPrev && carouselNext && carouselTrack && carouselCards.length > 0) {
     let suppressClickUntil = 0; //vetjin
     let startY = 0;      //Õ¶Õ¸Ö€Õ¡Õ¾Õ¥Õ¬Õ¡ÖÖ€Õ¡Õ®
     let lockedDirection = null; // 'x' or 'y' nÕ¸Ö€Õ¡Õ¾Õ¥Õ¬Õ¡ÖÖ€Õ¡Õ®
-    // let startTranslate = 0;  //Õ¶Õ¸Ö€Õ¡Õ¾Õ¥Õ¬Õ¡ÖÖ€Õ¡Õ®
     const DRAG_THRESHOLD = 10;  // Minimum pixels to consider it a drag vs click
     const SWIPE_THRESHOLD = 50; // Minimum pixels to trigger slide change
 
@@ -292,8 +291,6 @@ if (carouselPrev && carouselNext && carouselTrack && carouselCards.length > 0) {
         startX = e.clientX;
         currentX = startX;
         dragDistance = 0;
-        startTranslate = -currentIndex * 100;
-        carouselTrack.style.transition = 'none';
         carouselTrack.style.cursor = 'grabbing';
         e.preventDefault();
     };
@@ -302,17 +299,7 @@ if (carouselPrev && carouselNext && carouselTrack && carouselCards.length > 0) {
         if (!isDragging) return;
 
         currentX = e.clientX;
-        constdeltaX = currentX - startX;
-        dragDistance = Math.abs(deltaX);
-
-        if (dragDistance > DRAG_THRESHOLD) {
-            // Calculate drag percentage
-            const containerWidth = carouselTrack.offsetWidth / totalSlides;
-            const dragPercent = (deltaX / containerWidth) * 100;
-            const newTranslate = startTranslate + dragPercent;
-
-            carouselTrack.style.transform = `translateX(${newTranslate}%)`;
-        }
+        dragDistance = Math.abs(currentX - startX);
     };
 
     const handleMouseUp = (e) => {

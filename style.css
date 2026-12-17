@@ -754,7 +754,7 @@ footer svg {
 }
 
 /* Ð¡Ñ‚Ð¸Ð»Ð¸ Ð´Ð»Ñ Ñ‚ÐµÐºÑÑ‚Ð°, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð¾Ð½ Ð±Ñ‹Ð» Ð±Ð¾Ð»ÐµÐµ Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼Ñ‹Ð¼ Ð½Ð° Ñ„Ð¾Ð½Ðµ Ð²Ð¸Ð´ÐµÐ¾ */
-.product-intro h1,
+.product-intro h2,
 .product-intro p {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
     /* Ð¢ÐµÐ½ÑŒ Ð´Ð»Ñ Ð»ÑƒÑ‡ÑˆÐµÐ³Ð¾ ÐºÐ¾Ð½Ñ‚Ñ€Ð°ÑÑ‚Ð° */
@@ -880,7 +880,7 @@ footer svg {
     padding: 20px;
 }
 
-.product-intro h1 {
+.product-intro h2 {
     max-width: 900px;
     margin-bottom: 20px;
 }
@@ -1464,7 +1464,7 @@ footer svg {
     position: relative;
     height: 500px;
     perspective: 1000px;
-    transform-style: preserve-3d;
+    transform-style: flat;
 }
 
 .carousel-track:active {
@@ -1783,7 +1783,7 @@ footer svg {
         max-width: 100%;
         position: relative;
         perspective: 1000px;
-        transform-style: preserve-3d;
+        transform-style: flat;
         overflow: visible;
     }
 
@@ -1905,7 +1905,7 @@ footer svg {
         width: 100%;
         position: relative;
         perspective: 1000px;
-        transform-style: preserve-3d;
+        transform-style: flat;
         overflow: visible;
     }
 
@@ -2205,4 +2205,35 @@ body {
     .nav-button-fixed {
         position: absolute !important;
     }
+}
+#modelos, #features, #tornado, #preguntas { scroll-margin-top: 140px; }
+.tornado-guide { max-width: 900px; padding: 3rem 5%; margin: auto; text-align: center; }
+.tornado-guide p { margin: 1rem auto 1.6rem; line-height: 1.65; }
+.tornado-guide table { width: 100%; margin: 2rem auto; border-collapse: collapse; }
+.tornado-guide caption { font-size: 1.2rem; font-weight: 700; padding: 1rem 0; }
+.tornado-guide :is(th,td) { padding: .85rem .35rem; border-bottom: 1px solid #8887; text-align: left; }
+.tornado-guide table a { color: inherit; text-decoration: underline; }
+
+/* Only the five positioned cards take part in the carousel. */
+.carousel-track .carousel-card:not(.active, .left-1, .left-2, .right-1, .right-2) {
+    display: none;
+}
+.tornado-product {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 2rem;
+}
+.tornado-product img {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    margin: auto;
+    border-radius: 18px;
+}
+@media (max-width: 700px) {
+    .warn { font-size: 13px; line-height: 1.4; padding: 8px 0; }
+    .tornado-product { grid-template-columns: 1fr; gap: 1.25rem; }
+    .tornado-product img { max-width: 270px; order: 1; }
 }
