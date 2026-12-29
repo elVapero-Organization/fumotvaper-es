@@ -1,6 +1,6 @@
 {
-  "name": "FumotVaper.es - Vapers Desechables",
-  "short_name": "Fumot.es",
+  "name": "FumotVaper.es",
+  "short_name": "FumotVaper",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#0a0015",
+  "background_color": "#0a0015",
   "display": "standalone"
 }
